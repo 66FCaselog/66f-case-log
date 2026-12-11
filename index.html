@@ -264,6 +264,7 @@ details.sub[open]>summary{margin-bottom:10px}
 <details><summary>I forgot to log yesterday. Can I still enter it?</summary><div class="ans">Yes. Open <b>Full record now</b> and set the Date field. The date <b>sticks</b> for a run of entries, so you can do a whole day in one sitting. Quick Log always stamps today on purpose, so it can never inherit a backdate by accident.</div></details>
 <details><summary>Do I have to fill in autonomy? What if I am not sure?</summary><div class="ans"><b>Leave it blank.</b> A blank is honest data. A guess moves the average and there is no way to tell afterwards which numbers were real. This is especially true if you are entering an old case from memory — <b>blank beats guessed, every time.</b></div></details><details><summary>What counts as a crisis?</summary><div class="ans"><b>Crisis</b> = an unplanned event in this phase that needed immediate intervention to prevent death or major harm — arrest, massive hemorrhage, cannot-intubate/cannot-oxygenate, anaphylaxis, malignant hyperthermia, LAST, a reperfusion potassium event. <b>Not a crisis:</b> a difficult airway fixed on the next attempt, a pressor bolus for transient hypotension, bronchospasm or laryngospasm that answered first-line treatment. If none of that happened, tap <b>NA</b> on the Crisis row — never 0. A 0 says an attending directed you through a real crisis, which is a real observation about a real event. The codebook version stamped on each record shows which definition it was scored under.</div></details><details><summary>Initial operation, or a return to the OR?</summary><div class="ans">Shown only when the indication is trauma or burn. <b>Initial</b> = the first operation for this injury. <b>Planned staged return</b> = a return that was intended at the end of the last operation — second look, pack removal, definitive repair after damage control, staged burn grafting. <b>Unplanned return</b> = bleeding, missed injury, compartment syndrome, leak. <b>Planned versus unplanned is decided by what the previous operation’s plan said, not by how urgent this one felt.</b> A staged return is not lesser trauma — it is damage-control doctrine — but it is a different exposure, and the workbook reports the two apart. Not sure? Leave it blank.</div></details>
 <details><summary>What counts as a no-case day?</summary><div class="ans">Seven different things, and the app keeps them apart on purpose:<ul><li><b>Clinical — no qualifying cases</b>, <b>Float / relief</b> and <b>Quiet call</b> — you were at the bedside or on call and available, and nothing came. <b>These are the ones that matter.</b> A night call goes on the date the shift started.</li><li><b>Admin</b> and <b>Training / FTX / TDY</b> — duty days away from the bedside. Recorded, but counted separately.</li><li><b>Leave / pass</b> and <b>Non-duty day</b> — you were not working. Excluded from every denominator, so logging them costs you nothing.</li></ul>A day with no cases is a <b>record</b>. A day you never opened the app is a <b>hole</b>.</div></details>
+<details><summary>How do I back-date an admin, leave or other no-case day?</summary><div class="ans">On the Log screen tap <b>No qualifying cases</b>, change <b>Which day?</b> to the date you want, then tap the day type. One date at a time. A date holds one day record; if it already has one, delete that one first under <b>Recent records</b>.</div></details>
 <details><summary>The app is asking about days I did not log.</summary><div class="ans">Weekdays in the last two weeks with <b>nothing</b> logged show up under <b>Unfinished</b>. One tap per day: non-duty, leave, admin, training, quiet call, float, or clinical with no case. Weekends are never asked about. Answer them and they disappear; a day you do not answer simply stays a hole.</div></details>
 <details><summary>What is a missed opportunity? Am I reporting on someone?</summary><div class="ans"><span class='no'>No.</span> It records a case you were eligible for that went elsewhere, and what the reason was — scheduling, turnover, trainee priority, privileges not in place. <b>It captures facts, not motives</b>, and there is no field for blame. It exists because a case that walks past you is invisible to every other dataset in the Army.</div></details>
 <details><summary>I am covering at a different hospital today.</summary><div class="ans">Open the full record and use <b>Site for THIS case only</b>, inside “Backfilling a case from a different site?”. Your configured site stays the default for everything else.</div></details>
@@ -307,7 +308,7 @@ details.sub[open]>summary{margin-bottom:10px}
 
     <div style="margin-top:12px">
       <label>Date</label><input type="date" id="f-date">
-      <p class="hint" id="date-note" style="display:none;color:var(--warn)">\u26A0 Not today \u2014
+      <p class="hint" id="date-note" style="display:none;color:var(--warn)">⚠ Not today —
       the date sticks for backfilling runs. Quick Log always stamps today regardless.</p>
     </div>
 
@@ -416,12 +417,14 @@ details.sub[open]>summary{margin-bottom:10px}
     <button class="bigbtn" id="btn-save" style="margin-top:16px">SAVE CASE</button>
   </details>
 
-  <button class="bigbtn ghost sm" id="btn-zero" style="margin-top:6px">🌑 No qualifying cases today — what was the day?</button>
+  <button class="bigbtn ghost sm" id="btn-zero" style="margin-top:6px">🌑 No qualifying cases — log today or a past day</button>
   <div class="card hide" id="zero-form" style="margin-top:8px">
     <p class="hint" style="margin-top:0"><b>A day with no cases is data only if the reason is captured.</b> The first three are
     clinical days (you were at the bedside or on call, the cases were not there). The rest are Army time away from the bedside —
     the denominator the force cannot see today.</p>
-    <div class="chips" id="zero-types">
+    <label>Which day? Change it to back-date</label><input type="date" id="z-date">
+    <p class="hint" id="zdate-note" style="display:none;color:var(--warn)">⚠ Not today — the day type you tap is recorded on the date above.</p>
+    <div class="chips" id="zero-types" style="margin-top:10px">
       <button class="chip sm" data-daytype="CLIN">Clinical — no qualifying cases</button>
       <button class="chip sm" data-daytype="FLOAT">Float / relief / giving breaks</button>
       <button class="chip sm" data-daytype="CALLQ">Quiet call — on call, no cases</button>
@@ -430,7 +433,7 @@ details.sub[open]>summary{margin-bottom:10px}
       <button class="chip sm" data-daytype="LEAVE">Leave / pass</button>
       <button class="chip sm" data-daytype="OFF">Non-duty day</button>
     </div>
-    <label style="margin-top:10px">Also today (optional) — Scope-of-Practice work that is not a case</label>
+    <label style="margin-top:10px">Also that day (optional) — Scope-of-Practice work that is not a case</label>
     <div class="chips" id="zero-contrib" style="margin-top:6px"></div>
     <p class="hint">Tap any that apply, then the day type above. On a day with cases, log these under <b>Admin / additional duty</b>.</p>
     <button class="bigbtn ghost sm" id="btn-zero-cancel" style="margin-top:8px">Cancel</button>
@@ -1074,7 +1077,7 @@ const ICTL = ICTL_OFFICIAL.map(t=>({code:t[0], name:ICTL_TITLE[t[0]]||t[1], capt
 
 /* ══════════════════ constants ══════════════════ */
 const SCHEMA = 3;
-const APP_VERSION = "v3.6.25";
+const APP_VERSION = "v3.6.26";
 const K_MAIN = "crna_caselog_v3";
 /* Base-unit provenance is a property of the BUILD, not a user choice — the CPT
    table is embedded, so every user carries identical weights. Asking users to
@@ -2216,7 +2219,17 @@ function drawEditBar(){
    its simulated flag, site override, and any detail an import gave it. (v3.6.1's
    clear-only version silently turned a simulated stub into live exposure.) */
 function finishStub(id){ editRecord(id); }
-function zeroDay(){ $("zero-form").classList.toggle("hide"); }
+/* v3.6.26: the day panel carries its own date. It opens on whatever the case form's date is (today
+   unless backfilling) and is emptied on close, so a back-date here never leaks into the next thing logged. */
+function syncZDate(){ const d=$("z-date").value; $("zdate-note").style.display = (d && d!==today()) ? "" : "none"; }
+function zeroDay(){
+  if(!$("zero-form").classList.contains("hide")) return closeZeroDay();
+  $("z-date").max = today();
+  $("z-date").value = $("f-date").value || today();
+  syncZDate();
+  $("zero-form").classList.remove("hide");
+}
+function closeZeroDay(){ $("zero-form").classList.add("hide"); $("z-date").value=""; syncZDate(); }
 /* Returns an error string, or null when the day record was added (caller persists). */
 function recordDay(d, type, contrib){
   if(ENTRIES.some(e=>e.kind==="zero" && e.date===d)) return "A day record already exists for "+d;
@@ -2230,13 +2243,14 @@ function recordDay(d, type, contrib){
 }
 function saveDay(type){
   if(!gateSetup()) return;
-  const d = $("f-date").value || today();
+  const d = $("z-date").value || $("f-date").value || today();
+  if(d>today()){ toast("That date is in the future — check it"); return; }
   const err = recordDay(d, type, Array.from(CONTRIB));
   if(err){ toast(err); return; }
   persist();
   CONTRIB.clear(); drawContrib();
-  $("zero-form").classList.add("hide");
-  toast((DAY_TYPES[type]||"Day")+" recorded — absence is data");
+  closeZeroDay();
+  toast((DAY_TYPES[type]||"Day")+" recorded for "+(d===today()?"today":gapLabel(d))+" — absence is data");
 }
 /* A case on a date that carried a CLINICAL zero-day: the case wins, the zero-day was wrong.
    Admin / training / leave / quiet-call records survive — the case happened alongside them. */
@@ -2994,7 +3008,8 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.
 $("btn-quick").onclick  = quickLog;
 $("btn-save").onclick   = fullSave;
 $("btn-zero").onclick   = zeroDay;
-$("btn-zero-cancel").onclick = ()=>$("zero-form").classList.add("hide");
+$("btn-zero-cancel").onclick = closeZeroDay;
+$("z-date").oninput = $("z-date").onchange = syncZDate;
 document.querySelectorAll("#zero-types [data-daytype]").forEach(b=>b.onclick=()=>saveDay(b.dataset.daytype));
 function drawContrib(){ const z=$("zero-contrib"); if(!z) return;
   z.innerHTML = CONTRIBS.map(c=>`<button class="chip sm${CONTRIB.has(c[0])?" on":""}" data-contrib="${c[0]}">${escH(c[1])}</button>`).join("");
@@ -3151,7 +3166,7 @@ const TOUR=[
  {v:"log",  t:"#autrows",    h:"Step 4 — Autonomy: how much was yours?",
   b:"For each phase of care, tap one: <b>0</b> the attending directs · <b>1</b> the attending is present and you do it · <b>2</b> the attending is available and you decide · <b>3</b> you are alone. Pick the level that held for most of that phase. On the crisis row, choose <b>NA</b> if no crisis happened, not 0."},
  {v:"log",  t:"#btn-zero",   h:"No cases today?",
-  b:"Tap this and pick what kind of day it was, so the day isn't left blank."},
+  b:"Tap this and pick what kind of day it was, so the day isn't left blank. For a past day, change the date first."},
  {v:"log",  t:"#btn-missed", h:"Denied a task that should have been yours?",
   b:"Use this when a task came up that you were <b>available and credentialed</b> to do, and someone else got it instead. The form asks four things: were you eligible, did you ask, who did it (by role, no names), and what reason was given. Stick to facts, no opinions. If you weren't available, it doesn't count, and the form will tell you."},
  {v:"ictl", t:"#ictlchips",  h:"ICTL tasks — no case needed",
